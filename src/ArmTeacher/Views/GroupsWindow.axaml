@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:ArmTeacher.Views"
+        x:Class="ArmTeacher.Views.GroupsWindow"
+        Title="Каталог учебных групп" Width="1100" Height="620" WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="14">
+    <StackPanel DockPanel.Dock="Top">
+      <DockPanel>
+        <v:ThemePicker DockPanel.Dock="Right"/>
+        <TextBlock x:Name="TeacherLabel" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,5"/>
+        <TextBlock Text="Каталог учебных групп" FontSize="22" FontWeight="Bold"/>
+      </DockPanel>
+      <WrapPanel Margin="0,12">
+        <TextBox x:Name="SearchBox" Width="260" Height="32" Margin="4" TextChanged="Search_TextChanged"/>
+        <ComboBox x:Name="CycleBox" Width="220" Height="32" Margin="4" SelectionChanged="Combo_Changed"/>
+        <ComboBox x:Name="SortBox" Width="190" Height="32" Margin="4" SelectionChanged="Combo_Changed"/>
+        <Button Content="Обновить" Click="Refresh_Click"/>
+        <Button Content="Добавить / изменить группу" Click="EditGroup_Click"/>
+      </WrapPanel>
+    </StackPanel>
+    <DataGrid x:Name="GroupsGrid" AutoGenerateColumns="False" IsReadOnly="True" DoubleTapped="GroupsGrid_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="№ группы" Binding="{Binding GroupNumber}" Width="100"/>
+        <DataGridTextColumn Header="Предмет" Binding="{Binding Subject}" Width="140"/>
+        <DataGridTextColumn Header="Цикл" Binding="{Binding Cycle}" Width="160"/>
+        <DataGridTextColumn Header="Преподаватель" Binding="{Binding Teacher}" Width="190"/>
+        <DataGridTextColumn Header="Начало" Binding="{Binding StartDate}" Width="100"/>
+        <DataGridTextColumn Header="Ученики" Binding="{Binding Enrolled}" Width="80"/>
+        <DataGridTextColumn Header="Свободно" Binding="{Binding FreePlaces}" Width="85"/>
+        <DataGridTextColumn Header="Средний балл" Binding="{Binding AverageGrade, StringFormat=F2}" Width="110"/>
+        <DataGridTextColumn Header="Посещаемость" Binding="{Binding AttendancePercent, StringFormat=F1}" Width="115"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

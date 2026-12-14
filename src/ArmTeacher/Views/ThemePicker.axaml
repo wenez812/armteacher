@@ -1,0 +1,8 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ArmTeacher.Views.ThemePicker">
+  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <TextBlock Text="Тема:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <ComboBox x:Name="Picker" Width="150" Height="32" SelectionChanged="Picker_SelectionChanged"/>
+  </StackPanel>
+</UserControl>

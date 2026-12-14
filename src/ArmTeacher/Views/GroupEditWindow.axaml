@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ArmTeacher.Views.GroupEditWindow"
+        Title="Добавить / изменить группу" Width="500" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <Grid Margin="22" ColumnDefinitions="150,*"
+        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+    <TextBlock x:Name="HeaderText" Grid.ColumnSpan="2" Text="Новая группа" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+
+    <TextBlock Grid.Row="1" Text="Группа" VerticalAlignment="Center"/>
+    <ComboBox x:Name="PickBox" Grid.Row="1" Grid.Column="1" Height="32" Margin="0,5" HorizontalAlignment="Stretch"
+              SelectionChanged="Pick_Changed"/>
+
+    <TextBlock Grid.Row="2" Text="Номер группы" VerticalAlignment="Center"/>
+    <TextBox x:Name="NumberBox" Grid.Row="2" Grid.Column="1" Height="32" Margin="0,5"/>
+
+    <TextBlock Grid.Row="3" Text="Предмет" VerticalAlignment="Center"/>
+    <ComboBox x:Name="SubjectBox" Grid.Row="3" Grid.Column="1" Height="32" Margin="0,5" HorizontalAlignment="Stretch"/>
+
+    <TextBlock Grid.Row="4" Text="Преподаватель" VerticalAlignment="Center"/>
+    <ComboBox x:Name="TeacherBox" Grid.Row="4" Grid.Column="1" Height="32" Margin="0,5" HorizontalAlignment="Stretch"/>
+
+    <TextBlock Grid.Row="5" Text="Параллель" VerticalAlignment="Center"/>
+    <ComboBox x:Name="ParallelBox" Grid.Row="5" Grid.Column="1" Height="32" Margin="0,5" HorizontalAlignment="Stretch"/>
+
+    <TextBlock Grid.Row="6" Text="Начало (дд.мм.гггг)" VerticalAlignment="Center"/>
+    <TextBox x:Name="StartBox" Grid.Row="6" Grid.Column="1" Height="32" Margin="0,5"/>
+
+    <TextBlock Grid.Row="7" Text="Окончание (дд.мм.гггг)" VerticalAlignment="Center"/>
+    <TextBox x:Name="EndBox" Grid.Row="7" Grid.Column="1" Height="32" Margin="0,5"/>
+
+    <TextBlock Grid.Row="8" Text="Макс. учеников" VerticalAlignment="Center"/>
+    <TextBox x:Name="MaxBox" Grid.Row="8" Grid.Column="1" Height="32" Margin="0,5"/>
+
+    <TextBlock Grid.Row="9" Text="Статус" VerticalAlignment="Center"/>
+    <ComboBox x:Name="StatusBox" Grid.Row="9" Grid.Column="1" Height="32" Margin="0,5" HorizontalAlignment="Stretch"/>
+
+    <TextBlock x:Name="ErrorText" Grid.Row="10" Grid.ColumnSpan="2" Foreground="#E5534B" TextWrapping="Wrap" Margin="0,8,0,0"/>
+
+    <DockPanel Grid.Row="11" Grid.ColumnSpan="2" Margin="0,14,0,0" LastChildFill="False">
+      <Button x:Name="DeleteButton" Content="Удалить" Classes="danger" DockPanel.Dock="Left" IsVisible="False" Click="Delete_Click"/>
+      <Button Content="Отмена" DockPanel.Dock="Right" IsCancel="True" Width="90" Click="Cancel_Click"/>
+      <Button x:Name="SaveButton" Content="Сохранить" DockPanel.Dock="Right" IsDefault="True" Width="110" Click="Save_Click"/>
+    </DockPanel>
+  </Grid>
+</Window>
