@@ -1,0 +1,69 @@
+name: Сборка для Windows, macOS и Linux
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [win-x64, linux-x64, osx-arm64, osx-x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish
+        run: >
+          dotnet publish src/ArmTeacher/ArmTeacher.csproj
+          -c Release -r ${{ matrix.rid }} --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none -o out
+
+      - name: Упаковка (Windows)
+        if: matrix.rid == 'win-x64'
+        run: |
+          mkdir pack && cp out/ArmTeacher.exe pack/
+          cd pack && zip -r ../ArmTeacher-${{ matrix.rid }}.zip .
+
+      - name: Упаковка (Linux)
+        if: matrix.rid == 'linux-x64'
+        run: |
+          chmod +x out/ArmTeacher
+          tar -czf ArmTeacher-${{ matrix.rid }}.tar.gz -C out ArmTeacher
+
+      - name: Упаковка (macOS, приложение .app)
+        if: startsWith(matrix.rid, 'osx')
+        run: |
+          APP=ArmTeacher.app
+          mkdir -p $APP/Contents/MacOS
+          cp out/ArmTeacher $APP/Contents/MacOS/ArmTeacher
+          chmod +x $APP/Contents/MacOS/ArmTeacher
+          cat > $APP/Contents/Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>АРМ учителя</string>
+            <key>CFBundleDisplayName</key><string>АРМ учителя</string>
+            <key>CFBundleIdentifier</key><string>local.armteacher</string>
+            <key>CFBundleExecutable</key><string>ArmTeacher</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleVersion</key><string>1.0</string>
+            <key>LSMinimumSystemVersion</key><string>10.15</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          PLIST
+          tar -czf ArmTeacher-${{ matrix.rid }}.tar.gz $APP
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArmTeacher-${{ matrix.rid }}
+          path: ArmTeacher-${{ matrix.rid }}.*
